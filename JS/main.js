@@ -1,38 +1,55 @@
+let resultados = [];
+let num1 = parseFloat(prompt("Ingresar Primer Número"));
+let num2 = parseFloat(prompt("Ingresar Segundo Número"));
+validador (num1,num2);
+let opcion = "";
+
 function suma (numero1,numero2){
-    let adicion = numero1 + numero2
-    resultados.push(adicion)
-    alert("El resultado es: " + adicion)
-    console.log("El resultado es: " + adicion)
+    let resultado = numero1 + numero2
+    resultados.push(resultado)
+    alert("El resultado es: " + resultado)
+    console.log("El resultado es: " + resultado)
 }
 function resta (numero1,numero2){
-    let substraccion = numero1 - numero2;
-    resultados.push(substraccion);
-    alert("El resultado es: " + substraccion)
-    console.log("El resultado es: " + substraccion)
+    let resultado = numero1 - numero2;
+    resultados.push(resultado);
+    alert("El resultado es: " + resultado)
+    console.log("El resultado es: " + resultado)
 }
 function multiplicacion (numero1,numero2){
-    let complemento = numero1 * numero2;
-    resultados.push(complemento);
-    alert("El resultado es: " + complemento)
-    console.log("El resultado es: " + complemento)
+    let resultado = numero1 * numero2;
+    resultados.push(resultado);
+    alert("El resultado es: " + resultado)
+    console.log("El resultado es: " + resultado)
 }
 function division(numero1, numero2) {
     if (numero2 === 0) {
         alert("Error: No se puede dividir por 0");
     } else {
-        let resto = numero1 / numero2;
-        resultados.push(resto);
-        alert("El resultado es: " + resto);
-        console.log("El resultado es: " + resto);
+        let resultado = numero1 / numero2;
+        resultados.push(resultado);
+        alert("El resultado es: " + resultado);
+        console.log("El resultado es: " + resultado);
     }
 }
-
-let resultados = [];
-
-let num1 = parseFloat(prompt("Ingresar Primer Número"));
-let num2 = parseFloat(prompt("Ingresar Segundo Número"));
-
-let opcion = "";
+function validador (numero1, numero2){
+    let valida = false;
+    while (valida == false){
+        if (numero1 === null || isNaN(numero1)) {
+            alert("Primer Ingreso no valido. Favor de intentar nuevamente.");
+            numero1 = parseFloat(prompt("Ingresar Primer Número"));
+            continue;
+        }else if (numero2 === null || isNaN(numero2)){
+            alert("Segundo Ingreso no valido. Favor de intentar nuevamente.");
+            numero2 = parseFloat(prompt("Ingresar Segundo Número"));
+            continue;
+        }else{
+            valida = true;
+            return {numero1, numero2};
+        }
+    }
+    
+}
 
 while (opcion !== "7") {
 
@@ -54,6 +71,7 @@ while (opcion !== "7") {
         case "5":
             num1 = parseFloat(prompt("Ingresar Primer Número"));
             num2 = parseFloat(prompt("Ingresar Segundo Número"));
+            validador (num1,num2);
             console.log("Los nuevos números cargados son: " + num1 + " y " + num2);
             break; 
         case "6":
